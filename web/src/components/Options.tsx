@@ -233,7 +233,7 @@ export function MachineOptions() {
 export function DistroOptions() {
 	const cfg = KW.config;
 	const o = useStore((s) => s.options);
-	// Distro: the images (debian first) and none, the base shell.
+	// Distro: the images (arch first) and none, the base shell.
 	const mib1 = (n: number) => `${(n / 1048576).toFixed(n < 10485760 ? 1 : 0)} MiB`;
 	const distros = [...DISTROS_OFFERED.map((d) => ({ value: d.name, label: capitalize(d.name), title: `${d.url}, ${mib1(d.size)}, streamed` })),
 		{ value: "none", label: "None (base shell)", title: "no distro image: the base initramfs's busybox shell" }];

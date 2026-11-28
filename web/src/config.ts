@@ -52,7 +52,7 @@
 //                                      (js/web/audio.ts; try `glimmer`). Nothing runs until a
 //                                      program plays; what ended before the first tap or key
 //                                      press (the last 10 s) plays then.
-//   ?distro=<name> | ?distro=none     the distro image to boot (default debian, else the first;
+//   ?distro=<name> | ?distro=none     the distro image to boot (default arch, else the first;
 //                                      an unknown name boots the default and says so; none: no
 //                                      image, the base shell). Its changes to the root
 //                                      live in /data/distros/<name>/ on the data disk.
@@ -181,10 +181,10 @@ export interface DistroEntry {
 	imageId?: string;
 }
 
-/** The images offered, debian first. */
+/** The images offered, arch first. */
 export const DISTROS_OFFERED: readonly DistroEntry[] = DISTROS;
 /** The ?distro= default. */
-export const DEFAULT_DISTRO = DISTROS_OFFERED.find((d) => d.name === "debian")?.name ?? DISTROS_OFFERED[0]?.name ?? "none";
+export const DEFAULT_DISTRO = DISTROS_OFFERED.find((d) => d.name === "arch")?.name ?? DISTROS_OFFERED[0]?.name ?? "none";
 
 /**
  * Plain-HTTP hosts the guest's network answers with fetch() (net.ts), each

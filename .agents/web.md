@@ -171,7 +171,7 @@ deploying the page needs no kernel toolchain.
   compressed); only a load with several CPUs fetches the SMP one (Several
   CPUs, below).
 - The images' URLs and caching, with `virtual:unkernel-kernel`'s
-  `distros` list (`{ name, url, size, imageId? }`, debian first;
+  `distros` list (`{ name, url, size, imageId? }`, arch first;
   `imageId` where `distros.json` gives it, else the page reads it from
   `/run/kw-base`):
   - A build names each image by its content,
@@ -434,7 +434,7 @@ deploying the page needs no kernel toolchain.
   through Wisp too). A page served from an origin outside the
   Wisp server's allow list needs its own Wisp server (js.md). A `ws://`
   server is blocked as mixed content on an `https://` page.
-- The distro (above): `?distro=<name>` (default `debian`, else the first
+- The distro (above): `?distro=<name>` (default `arch`, else the first
   image; an unknown name boots the default, with a warning line, a toast,
   the Distro row in System's Environment and the option's note; `none` attaches
   no image: the base shell). Its option is Settings' Distro radios

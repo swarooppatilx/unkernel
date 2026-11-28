@@ -154,7 +154,7 @@ export interface PageSource {
 	linux: string;
 	/** The base bundle. */
 	base: string;
-	/** The images, debian first. */
+	/** The images, arch first. */
 	distros: PageImage[];
 	/** The guest GL renderer (see the top), or null: the page offers no GL. */
 	gl: PageGl | null;
@@ -205,8 +205,8 @@ const mib = (n: number) => `${(n / 1048576).toFixed(1)} MiB`;
 const rel = (f: string) => { const r = path.relative(ROOT, f); return r.startsWith("..") ? f : r || "."; };
 const isFile = async (f: string) => { try { return (await stat(f)).isFile(); } catch { return false; } };
 export const banner = (bytes: Uint8Array) => /Linux version (\S+)/.exec(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString("latin1"))?.[1] ?? "";
-/** Debian first (the default), then by name. */
-const byName = (a: { name: string }, b: { name: string }) => (a.name === "debian" ? -1 : b.name === "debian" ? 1 : a.name.localeCompare(b.name));
+/** Arch first (the default), then by name. */
+const byName = (a: { name: string }, b: { name: string }) => (a.name === "arch" ? -1 : b.name === "arch" ? 1 : a.name.localeCompare(b.name));
 
 /** sha256 of a file, streamed; cached per path, size and mtime (a dev server hashes again after a rebuild). */
 const hashes = new Map<string, { key: string; sum: Promise<string> }>();

@@ -18,7 +18,7 @@ declare const __KW_BUILD__: {
  * pageSource()): the base bundle's UP kernel and its SMP one (null without
  * an SMP patch), the guest GL renderer's virgl.mjs (null without one; fetched
  * only with the GL option), the guest Vulkan renderer's kwvk-naga.wasm (null
- * without it; fetched only with the Vulkan option), and the images, debian first.
+ * without it; fetched only with the Vulkan option), and the images, arch first.
  */
 declare module "virtual:unkernel-kernel" {
 	export const kernelUrl: URL;

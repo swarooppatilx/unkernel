@@ -10,7 +10,7 @@
 // Runs against the built output (web/.output, `pnpm build:web` first), or
 // with --dev against the Vite dev server. The page is opened from
 // http://127.0.0.1, an origin the default Wisp server accepts, with
-// ?distro=alpine (apk and wget are Alpine's; the default image is debian).
+// ?distro=alpine (apk and wget are Alpine's; the default image is arch).
 // The console runs as the distro's user, so apk runs through sudo.
 //   wisp      the default Wisp server (wss://wisp.unkernel.dev:6680/): DHCP, DNS,
 //             sudo apk update + apk add, http and https wget, a large download

@@ -9,7 +9,7 @@
 // Runs against the built output (web/.output, `pnpm build:web` first), or
 // with --dev against the Vite dev server. One fresh browser profile, page
 // loads of the page with ?distro=alpine (the base bundle, which carries the
-// data disk template, with the alpine image; the default is debian):
+// data disk template, with the alpine image; the default is arch):
 //   1. first boot: the data disk is created from the template; mount it by
 //      label (mount LABEL=kwdata), write a marker and an N MiB file, sync.
 //      Also the guest's own /data mount and the overlay root (its changes
@@ -62,7 +62,7 @@ const storageStatus = (p) => p.evaluate("document.getElementById('data-status').
 
 const port = 23000 + Math.floor(Math.random() * 1000);
 const base = `http://127.0.0.1:${port}/`;
-/** The page on the alpine image (the default is debian): these checks name Alpine's upper layer. */
+/** The page on the alpine image (the default is arch): these checks name Alpine's upper layer. */
 const home = `${base}?distro=alpine`;
 const downloads = mkdtempSync(path.join(tmpdir(), "kw-data-dl-"));
 const server = await startServer({ port, host: "127.0.0.1" });
