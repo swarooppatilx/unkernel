@@ -8,9 +8,9 @@ import { NetStack, fetchRoutes, wispBackend, type NetSpec } from "./sdk.ts";
 /**
  * The page's Wisp server, the project's own. It accepts only the page's
  * origins (unkernel.dev, and localhost for the dev server); a page served
- * elsewhere needs its own (?wisp=).
+ * elsewhere needs its own (?wisp=, or KW_WISP when it is built).
  */
-export const DEFAULT_WISP_SERVERS: readonly string[] = Object.freeze(["wss://wisp.unkernel.dev:6680/"]);
+export const DEFAULT_WISP_SERVERS: readonly string[] = Object.freeze([__KW_WISP__ || "wss://wisp.unkernel.dev:6680/"]);
 
 /** Guest-visible host name to base URL; null or empty: none. */
 type Routes = Record<string, string> | null;

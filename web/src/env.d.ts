@@ -2,6 +2,9 @@
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // Build-time constants from vite.config.ts (define).
 
+/** The Wisp server this build uses (KW_WISP), or "" for the project's (net.ts). */
+declare const __KW_WISP__: string;
+
 /** The About dialog's build details; empty strings where unknown. */
 declare const __KW_BUILD__: {
 	/** Linux release from the base bundle's banner (7.3.4+). */
