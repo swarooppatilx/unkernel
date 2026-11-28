@@ -77,6 +77,8 @@
 //                             gives their image ids)
 //   KW_GL=<dir> | 0           the GL renderer (virgl.mjs, virgl.wasm) | none
 //   KW_VK=<dir> | 0           the Vulkan translator (kwvk-naga.wasm) | none
+//   KW_REPO=OWNER/NAME        the repository whose releases the page uses (a fork's;
+//                             default pithings/unkernel), with KW_MIRROR for its mirror
 //   KW_KERNEL_RELEASE=<tag>   this release instead of the newest (e.g. v0.2.0)
 //   KW_MIRROR=<url>           the release mirror (the base before /<tag>/<file>)
 //   KW_LOCAL=1 | 0            use a local build when there is one (default,
@@ -95,7 +97,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { smpKernelFromBundle, withoutSmpPatch } from "../../js/core/kpatch.ts";
 
-const REPO = "pithings/unkernel";
+const REPO = process.env.KW_REPO || "pithings/unkernel";
+if (!/^[\w.-]+\/[\w.-]+$/.test(REPO)) throw new Error(`KW_REPO=${REPO}: want OWNER/NAME`);
 const GITHUB_API = (process.env.KW_GITHUB_API || "https://api.github.com").replace(/\/+$/, "");
 const GITHUB = (process.env.KW_GITHUB || "https://github.com").replace(/\/+$/, "");
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));

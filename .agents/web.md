@@ -132,7 +132,8 @@ deploying the page needs no kernel toolchain.
 - A release: the build (or a dev server, when it starts) downloads only
   `page.json` and the page loads everything from the release mirror,
   `https://mirror.unkernel.dev/github/pithings/unkernel/releases/download/<tag>/<file>`
-  (`KW_MIRROR=<url>` another base), because GitHub serves release assets
+  (`KW_MIRROR=<url>` another base, `KW_REPO=OWNER/NAME` another repository: a
+  fork's, with a mirror of its own, `mirror/`), because GitHub serves release assets
   without CORS and the mirror with: Range, one ETag on 200 and 206,
   immutable, for the origins it knows (unkernel.dev, localhost, LAN
   addresses, `*.vercel.app`). The kernels and the Vulkan translator are
