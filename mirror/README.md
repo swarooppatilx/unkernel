@@ -19,12 +19,13 @@ tag's assets cached immutable, with CORS and `Cross-Origin-Resource-Policy`.
 | `ALLOWED_REPOS`   | `OWNER/REPO[,OWNER/REPO...]`: what it serves |
 | `ALLOWED_ORIGINS` | `ORIGIN[,ORIGIN...]`: the pages that may fetch (a request with no `Origin` is served) |
 
-The page's build reads two more, set where it is built:
+The page's build reads three more, set where it is built:
 
 | Build variable | Meaning |
 | -------------- | ------- |
 | `KW_REPO`      | `OWNER/NAME`: the repository whose Latest release the page uses |
 | `KW_MIRROR`    | `https://MIRROR/github/OWNER/NAME/releases/download`: the Worker's URL up to `/TAG/FILE` |
+| `KW_WISP`      | `wss://HOST/`: the page's Wisp server (below); without it the page uses the project's, which accepts only the project's origins |
 
 ## A release for the page
 
@@ -41,4 +42,20 @@ gh release create TAG DIR/* --repo OWNER/NAME
 
 ```sh
 node --test mirror/worker.test.mjs
+```
+
+## A Wisp server
+
+`wisp.js` is a Wisp v1 server as a second Worker: the guest's network (apt,
+pacman, curl, git) opens a WebSocket to it and each TCP stream becomes an
+outbound `connect()`. It takes one variable, `ALLOWED_ORIGINS` (the pages that
+may connect; anything else gets 404). The guest does its own TLS, so the bytes
+pass through untouched.
+
+Limits of Workers: `connect()` cannot reach hosts on Cloudflare's own network
+(for example `registry.npmjs.org`) or port 25, and UDP is not carried. The
+package mirrors of Debian and Arch Linux ARM work.
+
+```sh
+node --test mirror/wisp.test.mjs
 ```
