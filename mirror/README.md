@@ -59,3 +59,16 @@ package mirrors of Debian and Arch Linux ARM work.
 ```sh
 node --test mirror/wisp.test.mjs
 ```
+
+## Deploying
+
+Both Workers deploy with the `cf` CLI (`cf auth login` first) from this
+directory, after `npm install`. `HOST` is the Worker's name on a zone of the
+account and `ZONE` that zone; the zone needs a proxied DNS record for `HOST`
+(for example `AAAA 100::`), which the route does not create.
+
+```sh
+export ZONE=example.com ALLOWED_ORIGINS=https://page.example
+WORKER=release HOST=mirror.example.com ALLOWED_REPOS=OWNER/NAME cf deploy
+WORKER=wisp    HOST=wisp.example.com cf deploy
+```
